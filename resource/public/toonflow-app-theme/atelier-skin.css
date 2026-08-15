@@ -1,0 +1,862 @@
+/* =========================================================
+   MoneyPrinterTurbo · Full Atelier Dark Skin for Toonflow-app
+   Goal: ONE consistent dark theme (no white/black flashing)
+   ========================================================= */
+
+html[theme-mode="dark"],
+html[theme-mode="auto"],
+html.mpt-atelier-dark,
+html[data-mpt-theme="dark"] {
+  color-scheme: dark !important;
+
+  /* Brand */
+  --mpt-bg-0: #050507;
+  --mpt-bg-1: #0b0b10;
+  --mpt-bg-2: #12121a;
+  --mpt-bg-3: #1a1a24;
+  --mpt-ink: #f4f0e8;
+  --mpt-ink-2: rgba(244, 240, 232, 0.78);
+  --mpt-ink-dim: rgba(244, 240, 232, 0.58);
+  --mpt-ink-faint: rgba(244, 240, 232, 0.36);
+  --mpt-line: rgba(244, 240, 232, 0.12);
+  --mpt-line-2: rgba(244, 240, 232, 0.2);
+  --mpt-gold: #e4c38a;
+  --mpt-gold-2: #f0d9a8;
+  --mpt-gold-3: #c9a46a;
+  --mpt-violet: #8b7cff;
+  --mpt-ok: #7dffb3;
+  --mpt-danger: #ff6b6b;
+  --mpt-warning: #ffc857;
+  --mpt-font: "Manrope", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* TDesign dark tokens — force entire component system */
+  --td-brand-color: #e4c38a !important;
+  --td-brand-color-hover: #f0d9a8 !important;
+  --td-brand-color-active: #c9a46a !important;
+  --td-brand-color-disabled: rgba(228, 195, 138, 0.35) !important;
+  --td-brand-color-focus: rgba(228, 195, 138, 0.28) !important;
+  --td-brand-color-light: rgba(228, 195, 138, 0.14) !important;
+  --td-brand-color-light-hover: rgba(228, 195, 138, 0.2) !important;
+
+  --td-bg-color-page: #050507 !important;
+  --td-bg-color-container: #0f0f16 !important;
+  --td-bg-color-container-hover: #171722 !important;
+  --td-bg-color-container-active: #1d1d2a !important;
+  --td-bg-color-container-select: rgba(228, 195, 138, 0.12) !important;
+  --td-bg-color-secondarycontainer: #14141d !important;
+  --td-bg-color-secondarycontainer-hover: #1a1a26 !important;
+  --td-bg-color-secondarycontainer-active: #20202e !important;
+  --td-bg-color-component: #1a1a24 !important;
+  --td-bg-color-component-hover: #232332 !important;
+  --td-bg-color-component-active: #2a2a3a !important;
+  --td-bg-color-component-disabled: #15151e !important;
+  --td-bg-color-specialcomponent: #12121a !important;
+
+  --td-text-color-primary: #f4f0e8 !important;
+  --td-text-color-secondary: rgba(244, 240, 232, 0.72) !important;
+  --td-text-color-placeholder: rgba(244, 240, 232, 0.42) !important;
+  --td-text-color-disabled: rgba(244, 240, 232, 0.28) !important;
+  --td-text-color-anti: #1a140a !important;
+  --td-text-color-brand: #e4c38a !important;
+  --td-text-color-link: #f0d9a8 !important;
+
+  --td-border-level-1-color: rgba(244, 240, 232, 0.1) !important;
+  --td-border-level-2-color: rgba(244, 240, 232, 0.16) !important;
+  --td-component-border: rgba(244, 240, 232, 0.14) !important;
+  --td-component-stroke: rgba(244, 240, 232, 0.1) !important;
+
+  --td-gray-color-1: #12121a !important;
+  --td-gray-color-2: #171722 !important;
+  --td-gray-color-3: #1d1d2a !important;
+  --td-gray-color-4: #242433 !important;
+  --td-gray-color-5: #2c2c3d !important;
+  --td-gray-color-6: #3a3a4e !important;
+  --td-gray-color-7: #5a5a70 !important;
+  --td-gray-color-8: #8a8aa0 !important;
+  --td-gray-color-9: #b8b8c8 !important;
+  --td-gray-color-10: #e8e4dc !important;
+  --td-gray-color-11: #f4f0e8 !important;
+  --td-gray-color-12: #ffffff !important;
+  --td-gray-color-13: #ffffff !important;
+  --td-font-white-1: rgba(244, 240, 232, 0.95) !important;
+  --td-font-white-2: rgba(244, 240, 232, 0.7) !important;
+  --td-font-white-3: rgba(244, 240, 232, 0.45) !important;
+  --td-font-white-4: rgba(244, 240, 232, 0.28) !important;
+  --td-font-gray-1: rgba(244, 240, 232, 0.95) !important;
+  --td-font-gray-2: rgba(244, 240, 232, 0.7) !important;
+  --td-font-gray-3: rgba(244, 240, 232, 0.45) !important;
+  --td-font-gray-4: rgba(244, 240, 232, 0.28) !important;
+
+  --td-mask-active: rgba(0, 0, 0, 0.65) !important;
+  --td-mask-disabled: rgba(5, 5, 7, 0.55) !important;
+  --td-shadow-1: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  --td-shadow-2: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+  --td-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
+
+  --td-success-color: #7dffb3 !important;
+  --td-warning-color: #ffc857 !important;
+  --td-error-color: #ff6b6b !important;
+  --td-radius-default: 12px !important;
+  --td-radius-medium: 14px !important;
+  --td-radius-large: 18px !important;
+  --td-font-family: var(--mpt-font) !important;
+}
+
+/* Base surfaces */
+html,
+body,
+#app,
+#app > div,
+.t-layout,
+.t-layout__header,
+.t-layout__sider,
+.t-layout__content,
+.t-layout__footer,
+.t-dialog__ctx .t-dialog,
+.t-drawer__content-wrapper,
+.t-popup__content,
+.t-message,
+.t-notification,
+.t-card,
+.t-table,
+.t-tabs,
+.t-menu,
+.t-list,
+.t-form,
+.t-loading__parent--relative {
+  background-color: var(--mpt-bg-0) !important;
+  color: var(--mpt-ink) !important;
+  font-family: var(--mpt-font) !important;
+  border-color: var(--mpt-line) !important;
+}
+
+body,
+#app {
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 640px at 12% -18%, rgba(139, 124, 255, 0.14), transparent 55%),
+    radial-gradient(900px 560px at 92% 0%, rgba(228, 195, 138, 0.1), transparent 48%),
+    var(--mpt-bg-0) !important;
+}
+
+/* Kill common hard-coded light surfaces */
+[style*="background: #fff"],
+[style*="background:#fff"],
+[style*="background: #ffffff"],
+[style*="background:#ffffff"],
+[style*="background: white"],
+[style*="background:white"],
+[style*="background-color: #fff"],
+[style*="background-color:#fff"],
+[style*="background-color: #ffffff"],
+[style*="background-color:#ffffff"],
+[style*="background-color: white"],
+[style*="background-color:white"] {
+  background: var(--mpt-bg-2) !important;
+  color: var(--mpt-ink) !important;
+}
+
+[style*="color: #000"],
+[style*="color:#000"],
+[style*="color: black"],
+[style*="color:black"],
+[style*="color: rgb(0, 0, 0)"] {
+  color: var(--mpt-ink) !important;
+}
+
+/* Layout chrome */
+.t-layout__sider,
+.t-menu,
+.t-default-menu,
+.t-head-menu {
+  background: rgba(11, 11, 16, 0.92) !important;
+  backdrop-filter: blur(16px);
+  border-color: var(--mpt-line) !important;
+}
+
+.t-layout__header,
+.t-head-menu {
+  background: rgba(5, 5, 7, 0.82) !important;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--mpt-line) !important;
+}
+
+.t-layout__content {
+  background: transparent !important;
+}
+
+/* Cards / panels / tables */
+.t-card,
+.t-dialog,
+.t-drawer__body,
+.t-drawer__header,
+.t-drawer__footer,
+.t-table,
+.t-table__content,
+.t-table__header,
+.t-table th,
+.t-table td,
+.t-tabs__nav,
+.t-tabs__content,
+.t-collapse-panel,
+.t-collapse-panel__wrapper,
+.t-list-item,
+.t-alert,
+.t-tag--default,
+.t-upload,
+.t-image-viewer__modal,
+.t-tree,
+.t-cascader__menu,
+.t-select-option,
+.t-dropdown__menu,
+.t-tooltip .t-popup__content,
+.t-popconfirm__content,
+.t-picker__popup,
+.t-date-picker__panel,
+.t-time-picker__panel,
+.t-color-picker__panel {
+  background: var(--mpt-bg-2) !important;
+  color: var(--mpt-ink) !important;
+  border-color: var(--mpt-line) !important;
+}
+
+.t-table th {
+  background: var(--mpt-bg-3) !important;
+  color: var(--mpt-ink-2) !important;
+}
+
+.t-table tr:hover > td,
+.t-table__body tr:hover {
+  background: rgba(228, 195, 138, 0.06) !important;
+}
+
+/* Inputs */
+.t-input,
+.t-input__wrap,
+.t-input__inner,
+.t-textarea,
+.t-textarea__inner,
+.t-select-input,
+.t-select-input__wrap,
+.t-tag-input,
+.t-range-input,
+.t-input-number,
+.t-input-adornment,
+.t-fake-arrow {
+  background: rgba(255, 255, 255, 0.035) !important;
+  color: var(--mpt-ink) !important;
+  border-color: var(--mpt-line-2) !important;
+  caret-color: var(--mpt-gold) !important;
+}
+
+.t-input:hover,
+.t-textarea__inner:hover,
+.t-select-input:hover {
+  border-color: rgba(228, 195, 138, 0.45) !important;
+}
+
+.t-input:focus,
+.t-input--focused,
+.t-textarea__inner:focus {
+  border-color: var(--mpt-gold) !important;
+  box-shadow: 0 0 0 2px rgba(228, 195, 138, 0.18) !important;
+}
+
+.t-input__inner::placeholder,
+.t-textarea__inner::placeholder {
+  color: var(--mpt-ink-faint) !important;
+}
+
+/* Buttons */
+.t-button--theme-primary {
+  background: linear-gradient(135deg, #e4c38a, #c9a46a) !important;
+  border-color: transparent !important;
+  color: #1a140a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 28px rgba(228, 195, 138, 0.18);
+}
+
+.t-button--theme-primary:hover,
+.t-button--theme-primary:focus {
+  filter: brightness(1.06);
+  color: #1a140a !important;
+}
+
+.t-button--variant-outline,
+.t-button--variant-base:not(.t-button--theme-primary):not(.t-button--theme-danger):not(.t-button--theme-success):not(.t-button--theme-warning),
+.t-button--variant-text {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: var(--mpt-line-2) !important;
+  color: var(--mpt-ink) !important;
+}
+
+.t-button--variant-text:hover,
+.t-button--variant-outline:hover {
+  background: rgba(228, 195, 138, 0.1) !important;
+  color: var(--mpt-gold-2) !important;
+}
+
+/* Menu / tabs active */
+.t-menu__item,
+.t-default-menu .t-menu__item,
+.t-tabs__nav-item {
+  color: var(--mpt-ink-dim) !important;
+}
+
+.t-menu__item.t-is-active,
+.t-menu__item:hover,
+.t-default-menu .t-menu__item.t-is-active,
+.t-tabs__nav-item.t-is-active {
+  color: var(--mpt-gold) !important;
+  background: rgba(228, 195, 138, 0.1) !important;
+}
+
+.t-tabs__bar {
+  background: var(--mpt-gold) !important;
+}
+
+/* Scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(244, 240, 232, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Hide Electron window chrome only — keep in-app node title bars */
+.titleBar-controls,
+.titleBar-title,
+.titleBar-text,
+.titleBar-btn {
+  /* window chrome bits (if present) stay styled by app */
+}
+/* Do NOT hide .titleBar / [class*="titleBar"]: production nodes use them as labels */
+
+/* Login / empty / common wrappers often hardcode white */
+.login,
+.login-page,
+.loginBox,
+.login-container,
+.empty,
+.empty-page,
+.page,
+.page-container,
+.main,
+.main-content,
+.content,
+.workspace,
+.canvas-wrap,
+.flow-wrap,
+.panel,
+.side,
+.sidebar,
+.header,
+.footer,
+.toolbar,
+.topbar,
+.navbar {
+  background-color: transparent !important;
+  color: var(--mpt-ink) !important;
+}
+
+/* Dividers */
+.t-divider,
+hr {
+  border-color: var(--mpt-line) !important;
+}
+
+/* Code / mono blocks */
+pre, code, .monaco-editor, .monaco-editor-background, .margin {
+  background: #0a0a10 !important;
+  color: #e8e4dc !important;
+}
+
+/* Images keep natural look; frames dark */
+img {
+  background: transparent;
+}
+
+/* Embed mode */
+html.mpt-embed body {
+  overflow: hidden;
+}
+
+/* Absolute last-resort: any remaining pure white boxes */
+body * {
+  border-color: inherit;
+}
+
+
+/* ---- hard-coded light leftovers in upstream scoped CSS ---- */
+.loginPage,
+.loginPage .formBox,
+.loginPage .formBox .logoBox,
+.loginPage .formBox .login-form,
+.loginPage .tips,
+.default-hint,
+.default-hint .hint-content,
+.default-hint .hint-content p {
+  color: var(--mpt-ink-2) !important;
+  background: transparent !important;
+}
+
+.loginPage .formBox {
+  background: rgba(18, 18, 26, 0.88) !important;
+  border: 1px solid var(--mpt-line) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45) !important;
+  backdrop-filter: blur(18px);
+}
+
+.loginPage .formBox .logoBox .logoText {
+  color: var(--mpt-ink) !important;
+}
+
+.default-hint .hint-content,
+.default-hint .hint-content p,
+[data-v-1065d78e].default-hint .hint-content,
+.hint-content {
+  color: var(--mpt-ink-dim) !important;
+}
+
+/* generic gray text used in light theme */
+[style*="color:#666"],
+[style*="color: #666"],
+[style*="color:#666666"],
+[style*="color: #666666"],
+[style*="color:rgb(102, 102, 102)"],
+[style*="color: rgb(102, 102, 102)"] {
+  color: var(--mpt-ink-dim) !important;
+}
+
+/* white cards with black text patterns */
+.t-card--bordered,
+.t-card__body,
+.t-card__header,
+.t-card__footer {
+  background: var(--mpt-bg-2) !important;
+  color: var(--mpt-ink) !important;
+  border-color: var(--mpt-line) !important;
+}
+
+/* vueflow / canvas often uses light grid */
+.vue-flow,
+.vue-flow__container,
+.vue-flow__pane,
+.vue-flow__viewport,
+.vue-flow__background {
+  background: #0a0a10 !important;
+}
+
+.vue-flow__node,
+.vue-flow__node-default,
+.vue-flow__node-input,
+.vue-flow__node-output {
+  background: var(--mpt-bg-2) !important;
+  color: var(--mpt-ink) !important;
+  border: 1px solid var(--mpt-line-2) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35) !important;
+}
+
+.vue-flow__edge-path,
+.vue-flow__connection-path {
+  stroke: rgba(228, 195, 138, 0.55) !important;
+}
+
+/* ensure overlays/modals never white-flash */
+.t-loading__fullscreen,
+.t-loading--full,
+.t-dialog__mask,
+.t-drawer__mask,
+.t-image-viewer__modal-mask {
+  background: rgba(5, 5, 7, 0.72) !important;
+}
+
+
+/* MoneyPrinterTurbo embed: do not expose upstream repo / feedback entry points */
+.logoCard a[href*="github.com/HBAI"],
+.logoCard a[href*="gitee.com/HBAI"] {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+
+/* =========================================================
+   Light theme (one-click switch)
+   ========================================================= */
+html[theme-mode="light"],
+html.mpt-atelier-light,
+html[data-mpt-theme="light"] {
+  color-scheme: light !important;
+  --mpt-bg-0: #f6f4ef;
+  --mpt-bg-1: #ffffff;
+  --mpt-bg-2: #f0ebe3;
+  --mpt-bg-3: #e7e0d4;
+  --mpt-ink: #1a140a;
+  --mpt-ink-2: rgba(26, 20, 10, 0.82);
+  --mpt-ink-dim: rgba(26, 20, 10, 0.62);
+  --mpt-ink-faint: rgba(26, 20, 10, 0.4);
+  --mpt-line: rgba(26, 20, 10, 0.12);
+  --mpt-line-2: rgba(26, 20, 10, 0.18);
+  --mpt-gold: #b8893d;
+  --mpt-gold-2: #c9a46a;
+  --mpt-gold-3: #8a6a2e;
+  --mpt-violet: #6b5ce7;
+  --mpt-ok: #1f9d5a;
+  --mpt-danger: #d64545;
+  --mpt-warning: #c98a12;
+  --mpt-font: "Manrope", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  --td-brand-color: #0052d9 !important;
+  --td-brand-color-hover: #266fe8 !important;
+  --td-brand-color-active: #003cab !important;
+  --td-brand-color-disabled: rgba(0, 82, 217, 0.35) !important;
+  --td-brand-color-focus: rgba(0, 82, 217, 0.22) !important;
+  --td-brand-color-light: rgba(0, 82, 217, 0.1) !important;
+  --td-brand-color-light-hover: rgba(0, 82, 217, 0.16) !important;
+
+  --td-bg-color-page: #f6f4ef !important;
+  --td-bg-color-container: #ffffff !important;
+  --td-bg-color-container-hover: #f3efe8 !important;
+  --td-bg-color-container-active: #ebe4d8 !important;
+  --td-bg-color-container-select: rgba(0, 82, 217, 0.08) !important;
+  --td-bg-color-secondarycontainer: #f3efe8 !important;
+  --td-bg-color-secondarycontainer-hover: #ebe4d8 !important;
+  --td-bg-color-secondarycontainer-active: #e3dccf !important;
+  --td-bg-color-component: #f0ebe3 !important;
+  --td-bg-color-component-hover: #e7e0d4 !important;
+  --td-bg-color-component-active: #ddd4c5 !important;
+  --td-bg-color-component-disabled: #eee9e1 !important;
+  --td-bg-color-specialcomponent: #ffffff !important;
+
+  --td-text-color-primary: #1a140a !important;
+  --td-text-color-secondary: rgba(26, 20, 10, 0.72) !important;
+  --td-text-color-placeholder: rgba(26, 20, 10, 0.42) !important;
+  --td-text-color-disabled: rgba(26, 20, 10, 0.28) !important;
+  --td-text-color-anti: #ffffff !important;
+  --td-text-color-brand: #0052d9 !important;
+  --td-text-color-link: #0052d9 !important;
+
+  --td-border-level-1-color: rgba(26, 20, 10, 0.1) !important;
+  --td-border-level-2-color: rgba(26, 20, 10, 0.16) !important;
+  --td-component-border: rgba(26, 20, 10, 0.14) !important;
+  --td-component-stroke: rgba(26, 20, 10, 0.1) !important;
+}
+
+html[theme-mode="light"] body,
+html.mpt-atelier-light body,
+html[data-mpt-theme="light"] body,
+html[theme-mode="light"] #app,
+html.mpt-atelier-light #app,
+html[data-mpt-theme="light"] #app {
+  background:
+    radial-gradient(1000px 560px at 12% -18%, rgba(107, 92, 231, 0.08), transparent 55%),
+    radial-gradient(900px 520px at 92% 0%, rgba(184, 137, 61, 0.08), transparent 48%),
+    var(--mpt-bg-0) !important;
+  color: var(--mpt-ink) !important;
+}
+
+html[theme-mode="light"] .t-layout__sider,
+html[theme-mode="light"] .t-menu,
+html[theme-mode="light"] .t-default-menu,
+html[theme-mode="light"] .t-head-menu,
+html.mpt-atelier-light .t-layout__sider,
+html.mpt-atelier-light .t-menu,
+html[data-mpt-theme="light"] .t-layout__sider,
+html[data-mpt-theme="light"] .t-menu {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: var(--mpt-line) !important;
+}
+
+html[theme-mode="light"] .t-layout__header,
+html.mpt-atelier-light .t-layout__header,
+html[data-mpt-theme="light"] .t-layout__header {
+  background: rgba(246, 244, 239, 0.9) !important;
+}
+
+html[theme-mode="light"] .t-card,
+html[theme-mode="light"] .t-card--bordered,
+html[theme-mode="light"] .t-card__body,
+html.mpt-atelier-light .t-card,
+html[data-mpt-theme="light"] .t-card {
+  background: #ffffff !important;
+  color: var(--mpt-ink) !important;
+  border-color: var(--mpt-line) !important;
+}
+
+/* =========================================================
+   Workbench fullscreen: clear tabs for Preview / Storyboard / Editor
+   Upstream only shows icons+tooltip; make labels always visible.
+   ========================================================= */
+.fullscreenDialog .topMenu {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 12px auto 8px !important;
+  padding: 6px !important;
+  border-radius: 16px !important;
+  background: rgba(18, 18, 26, 0.92) !important;
+  border: 1px solid var(--mpt-line) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+.fullscreenDialog .topMenu .item {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border-radius: 12px !important;
+  color: var(--mpt-ink-2) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.fullscreenDialog .topMenu .item .icon {
+  font-size: 18px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Inject text labels via data-mode inferred from icon order is fragile;
+   use tooltip content mirrored as aria / title is already on parent Tooltip.
+   Add visible text with ::after based on active order via nth-child. */
+.fullscreenDialog .topMenu > :nth-child(1) .item::after {
+  content: "宫格预览";
+  white-space: nowrap;
+}
+.fullscreenDialog .topMenu > :nth-child(2) .item::after {
+  content: "分镜台 · 生成视频";
+  white-space: nowrap;
+}
+.fullscreenDialog .topMenu > :nth-child(3) .item::after {
+  content: "剪辑台";
+  white-space: nowrap;
+}
+
+.fullscreenDialog .topMenu .item:hover {
+  background: rgba(228, 195, 138, 0.12) !important;
+  color: var(--mpt-ink) !important;
+}
+
+.fullscreenDialog .topMenu .item.active,
+.fullscreenDialog .topMenu .active {
+  background: linear-gradient(135deg, rgba(228, 195, 138, 0.95), rgba(201, 164, 106, 0.9)) !important;
+  color: #1a140a !important;
+  box-shadow: 0 6px 18px rgba(228, 195, 138, 0.28) !important;
+}
+
+.fullscreenDialog .content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  padding: 0 12px 12px !important;
+}
+
+/* Production canvas nodes: keep title bars readable */
+.vue-flow__node .titleBar,
+.vue-flow__node .titleBar.dragHandle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+  cursor: grab !important;
+}
+
+.vue-flow__node .titleBar .title,
+.vue-flow__node .title {
+  display: inline-flex !important;
+  background: rgba(0, 0, 0, 0.72) !important;
+  color: #fff !important;
+  padding: 4px 10px !important;
+  border-radius: 8px 0 8px 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* Light theme adjustments for workbench tabs */
+html[theme-mode="light"] .fullscreenDialog .topMenu,
+html.mpt-atelier-light .fullscreenDialog .topMenu,
+html[data-mpt-theme="light"] .fullscreenDialog .topMenu {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: var(--mpt-line) !important;
+}
+
+html[theme-mode="light"] .fullscreenDialog .topMenu .item.active,
+html[theme-mode="light"] .fullscreenDialog .topMenu .active,
+html.mpt-atelier-light .fullscreenDialog .topMenu .item.active,
+html[data-mpt-theme="light"] .fullscreenDialog .topMenu .item.active {
+  background: linear-gradient(135deg, #266fe8, #0052d9) !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   Production CANVAS (vue-flow) only — full content size
+   Never use bare .script (breaks 剧本管理 card list)
+   ========================================================= */
+
+.vue-flow__node,
+.vue-flow__node-default,
+.vue-flow__node-input,
+.vue-flow__node-output,
+.vue-flow__node-script,
+.vue-flow__node-scriptPlan,
+.vue-flow__node-storyboardTable,
+.vue-flow__node-storyboard,
+.vue-flow__node-assets,
+.vue-flow__node-workbench {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.vue-flow__node .t-card,
+.vue-flow__node .t-card__body,
+.vue-flow__node .script,
+.vue-flow__node .scriptPlan,
+.vue-flow__node .storyboardTable,
+.vue-flow__node .storyboard,
+.vue-flow__node .assets,
+.vue-flow__node .workbench {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.vue-flow__node .md-editor,
+.vue-flow__node .md-editor-previewOnly,
+.vue-flow__node .md-editor-preview-wrapper,
+.vue-flow__node .md-editor-preview,
+.vue-flow__node .md-editor-custom-scrollbar,
+.vue-flow__node .script .content,
+.vue-flow__node .scriptPlan .content,
+.vue-flow__node .storyboardTable .storyboardList {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+
+.vue-flow__node-script,
+.vue-flow__node-scriptPlan,
+.vue-flow__node-storyboardTable {
+  max-width: none !important;
+  width: max-content !important;
+  min-width: 18rem !important;
+}
+
+.vue-flow__node .md-editor-preview {
+  width: max-content !important;
+  min-width: 22rem !important;
+  max-width: none !important;
+  white-space: normal !important;
+}
+
+.vue-flow__node .md-editor-preview table {
+  width: max-content !important;
+  min-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+}
+
+.vue-flow__node .md-editor-preview th,
+.vue-flow__node .md-editor-preview td {
+  white-space: normal !important;
+  word-break: break-word !important;
+  padding: 0.35rem 0.55rem !important;
+  vertical-align: top !important;
+}
+
+.vue-flow__node-storyboard .content,
+.vue-flow__node-storyboard .frameGrid {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.vue-flow__node .titleBar,
+.vue-flow__node .titleBar.dragHandle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+}
+
+.vue-flow__node-storyboardTable:hover,
+.vue-flow__node-storyboard:hover,
+.vue-flow__node-scriptPlan:hover,
+.vue-flow__node-script:hover,
+.vue-flow__node-workbench:hover {
+  z-index: 8 !important;
+}
+
+/* 剧本管理：恢复卡片摘要一行截断（上游设计，不要撑开） */
+.script .contentArea .scriptsList .content,
+.script .contentArea .scriptsList .scriptCard .content {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 1 !important;
+  overflow: hidden !important;
+  max-height: none !important;
+  height: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+.script .contentArea .scriptsList .scriptCard {
+  max-width: 400px !important;
+  width: 400px !important;
+}
+
+.rightChatBox .t-chat__list { overflow-y: auto !important; }
+.rightChatBox .t-chat__detail { max-width: min(calc(100% - 24px), 960px) !important; }
+.rightChatBox .t-chat__text,
+.rightChatBox .t-chat__text .md-editor-preview {
+  max-height: none !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* Floating one-click theme toggle */
+#mpt-theme-toggle {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 22px !important;
+  z-index: 2147483000 !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--mpt-line, rgba(244,240,232,.18)) !important;
+  background: linear-gradient(145deg, rgba(228,195,138,.28), rgba(139,124,255,.22)) !important;
+  color: var(--mpt-ink, #f4f0e8) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
+  cursor: pointer !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  backdrop-filter: blur(12px);
+  transition: transform .15s ease, border-color .15s ease;
+  user-select: none;
+}
+#mpt-theme-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(228,195,138,.55) !important;
+}
+html[theme-mode="light"] #mpt-theme-toggle,
+html.mpt-atelier-light #mpt-theme-toggle,
+html[data-mpt-theme="light"] #mpt-theme-toggle {
+  background: linear-gradient(145deg, rgba(0,82,217,.12), rgba(107,92,231,.12)) !important;
+  color: #1a140a !important;
+  box-shadow: 0 10px 28px rgba(26,20,10,.14) !important;
+}

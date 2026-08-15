@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toonflow Atelier — MoneyPrinterTurbo</title>
+  <meta name="description" content="Official Toonflow-app embedded with MoneyPrinterTurbo Atelier shell" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <style>
+    :root {
+      --bg-0: #050507;
+      --bg-1: #0b0b10;
+      --ink: #f4f0e8;
+      --ink-dim: rgba(244, 240, 232, 0.62);
+      --line: rgba(244, 240, 232, 0.12);
+      --gold: #e4c38a;
+      --violet: #8b7cff;
+      --ok: #7dffb3;
+      --danger: #ff6b6b;
+      --font: "Manrope", system-ui, sans-serif;
+      --display: "Syne", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg-0); color: var(--ink); font-family: var(--font); transition: background .2s ease, color .2s ease; }
+    html[data-theme="light"] {
+      --bg-0: #f6f4ef; --bg-1: #ffffff; --ink: #1a140a; --ink-dim: rgba(26,20,10,.62);
+      --line: rgba(26,20,10,.12); --gold: #b8893d; --violet: #6b5ce7;
+    }
+    html[data-theme="light"] body {
+      background: radial-gradient(900px 500px at 10% -10%,rgba(107,92,231,.08),transparent 50%),radial-gradient(800px 500px at 90% 0,rgba(184,137,61,.08),transparent 45%),var(--bg-0);
+    }
+    html[data-theme="light"] .topbar { background: rgba(246,244,239,.86); }
+    html[data-theme="light"] .overlay { background: rgba(246,244,239,.88); }
+    html[data-theme="light"] .card { background: rgba(255,255,255,.92); }
+    html[data-theme="light"] iframe { background: #f0ebe3; }
+    body {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background:
+        radial-gradient(1000px 600px at 10% -20%, rgba(139,124,255,.18), transparent 55%),
+        radial-gradient(800px 500px at 90% 0%, rgba(228,195,138,.12), transparent 50%),
+        var(--bg-0);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5,5,7,.72);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(228,195,138,.25), rgba(139,124,255,.2));
+      border: 1px solid var(--line);
+    }
+    .brand small { display:block; color: var(--ink-dim); font-size: 0.7rem; letter-spacing: .08em; text-transform: uppercase; }
+    .brand b { font-family: var(--display); font-weight: 750; letter-spacing: .02em; }
+    .actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .42rem .7rem; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+      background: rgba(255,255,255,.03); font-size: .85rem;
+    }
+    .pill:hover { border-color: rgba(228,195,138,.45); color: var(--gold); }
+    .pill.primary {
+      background: linear-gradient(135deg, #e4c38a, #c9a46a);
+      color: #1a140a; border-color: transparent; font-weight: 700;
+    }
+    .status {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .8rem; color: var(--ink-dim);
+      padding: .35rem .65rem; border-radius: 999px; border: 1px solid var(--line);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #666; }
+    .status.ok .dot { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .status.bad .dot { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+    .status.wait .dot { background: var(--gold); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    .stage { position: relative; min-height: 0; }
+    iframe {
+      width: 100%; height: 100%; border: 0; display: block; background: #07070b;
+    }
+    .overlay {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: rgba(5,5,7,.82); padding: 1.5rem; text-align: center;
+    }
+    .overlay.hidden { display: none; }
+    .card {
+      max-width: 560px; width: min(92vw, 560px);
+      border: 1px solid var(--line); border-radius: 22px;
+      background: rgba(18,18,26,.75); backdrop-filter: blur(18px);
+      padding: 1.4rem 1.35rem 1.2rem; box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+    .card h1 {
+      margin: 0 0 .4rem; font-family: var(--display); font-size: 1.55rem; font-weight: 780;
+    }
+    .card p { margin: .35rem 0; color: var(--ink-dim); line-height: 1.55; font-size: .95rem; }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .84em; color: var(--gold);
+      background: rgba(228,195,138,.08); padding: .1rem .35rem; border-radius: 6px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
+    button.pill { cursor: pointer; font: inherit; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark"><i data-lucide="clapperboard"></i></span>
+      <span>
+        <small>Module B · Official Upstream</small>
+        <b>Toonflow Atelier</b>
+      </span>
+    </a>
+    <div class="actions">
+      <span class="status wait" id="svc-status"><span class="dot"></span><span id="svc-text">检测服务…</span></span>
+      <a class="pill" href="/"><i data-lucide="home"></i> 门户</a>
+      <a class="pill" href="/studio/"><i data-lucide="film"></i> Studio</a>
+      <a class="pill" href="/agent-progress/" target="_blank" rel="noopener"><i data-lucide="activity"></i> Agent 进度</a>
+      <a class="pill" id="open-direct" href="/toonflow-app/?embed=1" target="_blank" rel="noopener"><i data-lucide="external-link"></i> 独立打开</a>
+      <button class="pill" id="btn-theme" type="button" title="切换主题"><i data-lucide="sun-moon"></i> 主题</button>
+      <button class="pill primary" id="btn-reload" type="button"><i data-lucide="refresh-cw"></i> 重新加载</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <iframe id="frame" title="Toonflow-app" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <h1>正在连接官方 Toonflow</h1>
+        <p>本页嵌入 <code>vendor/toonflow-app</code>（HBAI-Ltd/Toonflow-app），功能保持上游原样。</p>
+        <p>默认地址 <code id="svc-url">/toonflow-app</code>（统一端口反代）</p>
+        <p>首次数据库账号：<code>admin</code> / <code>admin123</code></p>
+        <p id="overlay-msg" style="color:#f0d9a8">等待 upstream 服务就绪…</p>
+        <div class="row">
+          <button class="pill primary" id="btn-retry" type="button"><i data-lucide="plug-zap"></i> 重试连接</button>
+          <a class="pill" href="/docs/toonflow-upstream.md" target="_blank"><i data-lucide="book-open"></i> 接入说明</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    // Prefer same-origin reverse proxy on unified listen_port (default /toonflow-app).
+    // Optional override: ?url=http://127.0.0.1:11588
+    const base = (params.get("url") || (location.origin + "/toonflow-app")).replace(/\/+$/, "");
+    const shellTheme = localStorage.getItem("mpt-theme") || "dark";
+    const frameUrl = `${base}/?embed=1&theme=${encodeURIComponent(shellTheme)}`;
+
+    const frame = document.getElementById("frame");
+    const overlay = document.getElementById("overlay");
+    const overlayMsg = document.getElementById("overlay-msg");
+    const statusEl = document.getElementById("svc-status");
+    const statusText = document.getElementById("svc-text");
+    const openDirect = document.getElementById("open-direct");
+    document.getElementById("svc-url").textContent = base;
+    openDirect.href = frameUrl;
+    document.getElementById("svc-url").textContent = base;
+
+    function setStatus(kind, text) {
+      statusEl.className = "status " + kind;
+      statusText.textContent = text;
+    }
+
+    async function ping() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const probes = [base + "/__health", base + "/atelier-skin.css"];
+        for (const url of probes) {
+          const res = await fetch(url, {
+            method: "GET",
+            cache: "no-store",
+            redirect: "manual",
+            signal: controller.signal,
+          });
+          if (res.status >= 200 && res.status < 400) {
+            clearTimeout(timer);
+            return true;
+          }
+        }
+        clearTimeout(timer);
+        return false;
+      } catch (e) {
+        clearTimeout(timer);
+        return false;
+      }
+    }
+
+    async function connect() {
+      setStatus("wait", "检测服务…");
+      overlay.classList.remove("hidden");
+      overlayMsg.textContent = "等待 upstream 服务就绪…";
+      const ok = await ping();
+      if (!ok) {
+        setStatus("bad", "Toonflow 未启动");
+        overlayMsg.innerHTML = "未检测到 upstream。请在项目根目录执行：<br><code>scripts/toonflow-app.bat start</code><br>然后刷新本页。也可先打开 <code>http://127.0.0.1:11588/</code> 验证。";
+        return false;
+      }
+      frame.src = frameUrl;
+      setStatus("ok", "已连接");
+      // hide overlay after load; if proxy still fails, re-check status code
+      const hide = () => overlay.classList.add("hidden");
+      frame.addEventListener("load", hide, { once: true });
+      setTimeout(async () => {
+        const stillOk = await ping();
+        if (!stillOk) {
+          setStatus("bad", "Toonflow 上游异常");
+          overlay.classList.remove("hidden");
+          overlayMsg.innerHTML = "网关可访问但 upstream 返回错误（常见 502）。请启动 <code>scripts/toonflow-app.bat start</code> 并确认 <code>http://127.0.0.1:11588/atelier-skin.css</code> 可打开。";
+        } else {
+          hide();
+        }
+      }, 1200);
+      return true;
+    }
+
+    document.getElementById("btn-reload").addEventListener("click", () => {
+      if (frame.src) frame.src = frameUrl + "&t=" + Date.now();
+      else connect();
+    });
+    document.getElementById("btn-retry").addEventListener("click", connect);
+
+    
+    // shell theme toggle
+    (function () {
+      const root = document.documentElement;
+      function apply(mode) {
+        mode = mode === "light" ? "light" : "dark";
+        root.setAttribute("data-theme", mode);
+        localStorage.setItem("mpt-theme", mode);
+      }
+      apply(localStorage.getItem("mpt-theme") || "dark");
+      const btn = document.getElementById("btn-theme");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          const cur = root.getAttribute("data-theme") || "dark";
+          const next = cur === "dark" ? "light" : "dark";
+          apply(next);
+          const frame = document.getElementById("frame");
+          if (frame && frame.src) {
+            try {
+              const u = new URL(frame.src, location.href);
+              u.searchParams.set("theme", next);
+              u.searchParams.set("t", String(Date.now()));
+              frame.src = u.toString();
+            } catch (e) {
+              frame.src = frame.src;
+            }
+          }
+        });
+      }
+    })();
+
+    if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.7 } });
+    connect();
+    setInterval(async () => {
+      const ok = await ping();
+      if (ok) {
+        if (statusEl.classList.contains("bad")) connect();
+        else setStatus("ok", "已连接");
+      } else {
+        setStatus("bad", "Toonflow 断开");
+        overlay.classList.remove("hidden");
+        overlayMsg.innerHTML = "upstream 已断开。请重新启动 <code>scripts/toonflow-app.bat start</code>";
+      }
+    }, 8000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio — MoneyPrinterTurbo</title>
+  <meta name="description" content="Classic short-video studio with Atelier visual language" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/studio.css" />
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <style>
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark"><i data-lucide="film"></i></span>
+        <span>
+          <small>Module A</small>
+          Studio
+        </span>
+      </a>
+      <div class="top-actions">
+        <a class="pill" href="/"><i data-lucide="home"></i> 门户</a>
+        <a class="pill" href="/toonflow/"><i data-lucide="clapperboard"></i> Toonflow</a>
+        <a class="pill" href="/docs"><i data-lucide="braces"></i> API</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">MoneyPrinterTurbo · Classic Pipeline</p>
+      <h1>PRINT MOTION<br /><em>studio module</em></h1>
+      <p>
+        独立模块：保留原项目「主题短视频」与「小说出图成片」能力，界面统一为当前 Atelier 风格。
+        出图默认 <strong>Grok</strong>，可在设置中切换 DALL·E 或 OpenAI 兼容网关。
+      </p>
+    </section>
+
+    <nav class="tabs" aria-label="Studio sections">
+      <button class="tab is-active" type="button" data-tab="classic"><i data-lucide="sparkles"></i> 主题短视频</button>
+      <button class="tab" type="button" data-tab="story"><i data-lucide="book-open"></i> 小说流水线</button>
+      <button class="tab" type="button" data-tab="image"><i data-lucide="image"></i> 出图设置</button>
+    </nav>
+
+    <div class="grid-2">
+      <div>
+        <!-- classic -->
+        <section class="panel is-active" data-panel="classic">
+          <div class="glass">
+            <div class="panel-head">
+              <h3>主题 / 文案 → 成片</h3>
+              <span>Classic</span>
+            </div>
+            <label class="field"><span>视频主题</span>
+              <input id="classic-subject" type="text" placeholder="例如：如何提高专注力" />
+            </label>
+            <div class="row-2">
+              <label class="field"><span>语言（可空自动）</span>
+                <input id="classic-lang" type="text" placeholder="zh-CN / en-US" />
+              </label>
+              <label class="field"><span>段落数</span>
+                <input id="classic-paragraphs" type="number" min="1" max="5" value="1" />
+              </label>
+            </div>
+            <label class="field"><span>视频文案（可空则 AI 生成）</span>
+              <textarea id="classic-script" placeholder="可先点「生成文案」，或直接粘贴旁白文案"></textarea>
+            </label>
+            <div class="row-3">
+              <label class="field"><span>画幅</span>
+                <select id="classic-aspect">
+                  <option value="9:16">竖屏 9:16</option>
+                  <option value="16:9">横屏 16:9</option>
+                </select>
+              </label>
+              <label class="field"><span>素材源</span>
+                <select id="classic-source">
+                  <option value="pexels">Pexels</option>
+                  <option value="pixabay">Pixabay</option>
+                  <option value="local">Local</option>
+                </select>
+              </label>
+              <label class="field"><span>片段时长(s)</span>
+                <input id="classic-clip" type="number" min="2" max="10" value="5" />
+              </label>
+            </div>
+            <div class="row-3">
+              <label class="field"><span>生成数量</span>
+                <input id="classic-count" type="number" min="1" max="5" value="1" />
+              </label>
+              <label class="field"><span>音色</span>
+                <input id="classic-voice" type="text" value="zh-CN-XiaoxiaoNeural" />
+              </label>
+              <label class="field"><span>语速</span>
+                <input id="classic-rate" type="number" min="0.5" max="2" step="0.1" value="1.0" />
+              </label>
+            </div>
+            <div class="checks">
+              <label><input id="classic-subtitle" type="checkbox" checked /> 字幕</label>
+            </div>
+            <div class="actions">
+              <button class="btn-secondary" type="button" id="btn-gen-script"><i data-lucide="wand-sparkles"></i><span>生成文案</span></button>
+              <button class="btn-primary" type="button" id="btn-classic-video"><i data-lucide="play"></i><span>生成短视频</span></button>
+            </div>
+            <p class="hint">使用 `/api/v1/videos` 异步任务；需配置 LLM 与素材 API Key。</p>
+          </div>
+        </section>
+
+        <!-- story -->
+        <section class="panel" data-panel="story">
+          <div class="glass">
+            <div class="panel-head">
+              <h3>小说 → 出图 → 成片</h3>
+              <span>Story Pipeline</span>
+            </div>
+            <label class="field"><span>故事文本</span>
+              <textarea id="story-text" placeholder="粘贴小说/故事正文…"></textarea>
+            </label>
+            <div class="row-3">
+              <label class="field"><span>场景数</span>
+                <input id="story-scenes" type="number" min="1" max="20" value="6" />
+              </label>
+              <label class="field"><span>音色</span>
+                <input id="story-voice" type="text" value="zh-CN-XiaoxiaoNeural" />
+              </label>
+              <label class="field"><span>语速</span>
+                <input id="story-rate" type="number" min="0.5" max="2" step="0.1" value="1.0" />
+              </label>
+            </div>
+            <div class="checks">
+              <label><input id="story-subtitle" type="checkbox" checked /> 字幕</label>
+              <label><input id="story-effects" type="checkbox" checked /> 画面特效</label>
+            </div>
+            <div class="actions">
+              <button class="btn-secondary" type="button" id="btn-story-images"><i data-lucide="images"></i><span>仅出图</span></button>
+              <button class="btn-secondary" type="button" id="btn-images-video"><i data-lucide="combine"></i><span>图→视频</span></button>
+              <button class="btn-primary" type="button" id="btn-story-video"><i data-lucide="clapperboard"></i><span>一键成片</span></button>
+            </div>
+            <p class="hint">出图走 ImageGenerator（默认 Grok）。可先在「出图设置」配置密钥。</p>
+            <div id="image-gallery" class="gallery"></div>
+          </div>
+        </section>
+
+        <!-- image settings -->
+        <section class="panel" data-panel="image" id="image-settings">
+          <div class="glass">
+            <div class="panel-head">
+              <h3>出图模型配置</h3>
+              <span class="badge"><i data-lucide="sparkle"></i> Default Grok</span>
+            </div>
+            <p class="hint" style="margin-bottom:.9rem">
+              支持 Grok / xAI、OpenAI DALL·E、任意 OpenAI 兼容网关、Azure、SiliconFlow、通义万相。
+              默认 <code>image_provider = grok</code>。
+            </p>
+            <div id="provider-grid" class="provider-grid"></div>
+            <input type="hidden" id="img-provider" value="grok" />
+            <div class="row-2">
+              <label class="field"><span>模型</span>
+                <select id="img-model">
+                  <option value="grok-imagine-image">grok-imagine-image</option>
+                  <option value="dall-e-3">dall-e-3</option>
+                  <option value="gpt-image-1">gpt-image-1</option>
+                </select>
+              </label>
+              <label class="field"><span>尺寸</span>
+                <input id="img-size" type="text" value="1024x1024" />
+              </label>
+            </div>
+            <div class="row-2">
+              <label class="field"><span>Base URL</span>
+                <input id="img-base-url" type="text" placeholder="https://api.x.ai/v1" />
+              </label>
+              <label class="field"><span>Quality</span>
+                <input id="img-quality" type="text" value="hd" />
+              </label>
+            </div>
+            <label class="field"><span>API Key <small id="img-key-mask" style="color:var(--ink-faint);font-weight:500"></small></span>
+              <input id="img-api-key" type="password" placeholder="留空则不修改已保存的 key" autocomplete="off" />
+            </label>
+            <label class="field"><span>风格提示</span>
+              <input id="img-style" type="text" />
+            </label>
+            <label class="field"><span>Negative prompt</span>
+              <input id="img-negative" type="text" />
+            </label>
+            <div class="actions">
+              <button class="btn-secondary" type="button" id="btn-reload-image"><i data-lucide="refresh-cw"></i><span>重新加载</span></button>
+              <button class="btn-primary" type="button" id="btn-save-image"><i data-lucide="save"></i><span>保存配置</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="glass">
+          <div class="panel-head">
+            <h3>运行日志</h3>
+            <span>Live</span>
+          </div>
+          <div class="status-bar">
+            <span class="badge"><i data-lucide="cpu"></i> REST</span>
+            <span class="badge"><i data-lucide="image"></i> Grok default</span>
+          </div>
+          <div id="activity-log" class="log" aria-live="polite"></div>
+        </div>
+        <div class="glass" style="margin-top:1rem">
+          <div class="panel-head">
+            <h3>成片预览</h3>
+            <span>Output</span>
+          </div>
+          <div id="video-box" class="media-box"><div class="empty">成片将显示在这里</div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/studio.js"></script>
+</body>
+</html>
