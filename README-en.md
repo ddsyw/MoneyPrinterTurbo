@@ -1,316 +1,130 @@
 <div align="center">
-<h1 align="center">MoneyPrinterTurbo 💸</h1>
-
-<p align="center">
-  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/stargazers"><img src="https://img.shields.io/github/stars/ddsyw/MoneyPrinterTurbo.svg?style=for-the-badge" alt="Stargazers"></a>
-  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/issues"><img src="https://img.shields.io/github/issues/ddsyw/MoneyPrinterTurbo.svg?style=for-the-badge" alt="Issues"></a>
-  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/network/members"><img src="https://img.shields.io/github/forks/ddsyw/MoneyPrinterTurbo.svg?style=for-the-badge" alt="Forks"></a>
-  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ddsyw/MoneyPrinterTurbo.svg?style=for-the-badge" alt="License"></a>
+<h1 align="center">MoneyPrinterTurbo</h1>
+<p>
+  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/stargazers"><img src="https://img.shields.io/github/stars/ddsyw/MoneyPrinterTurbo.svg?style=flat-square" alt="Stars"></a>
+  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/issues"><img src="https://img.shields.io/github/issues/ddsyw/MoneyPrinterTurbo.svg?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/ddsyw/MoneyPrinterTurbo/blob/master/LICENSE"><img src="https://img.shields.io/github/license/ddsyw/MoneyPrinterTurbo.svg?style=flat-square" alt="License"></a>
 </p>
-
 <h3>English | <a href="README.md">简体中文</a></h3>
+<p>An AI video workbench behind a single gateway: Toonflow short-drama studio + classic topic shorts.</p>
+</div>
 
-Simply provide a <b>topic</b> or <b>keyword</b> for a video, and it will automatically generate the video copy, video
-materials, video subtitles, and video background music before synthesizing a high-definition short video.
+## What it is
 
-### WebUI
+One public port (default `9088`) serves:
+
+| Entry | URL | Role |
+|---|---|---|
+| Portal | http://127.0.0.1:9088/ | Module index |
+| Toonflow | http://127.0.0.1:9088/toonflow/ | Novel → script → assets → storyboard → video (embedded [Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app)) |
+| Studio | http://127.0.0.1:9088/studio/ | Topic / script → stock footage → subtitles → BGM → HD short |
+| WebUI | http://127.0.0.1:9088/webui/ | Streamlit settings UI |
+| API | http://127.0.0.1:9088/docs | FastAPI `/api/v1` |
+
+Internal backends stay on localhost: Streamlit `18501`, Toonflow-app `11588`, reverse-proxied by the gateway.
 
 ![](docs/webui-en.jpg)
 
-### API Interface
+## Features
 
-![](docs/api.jpg)
+- **Toonflow workshop**: full copy under `vendor/toonflow-app`; this repo only applies the Atelier dark skin. Image / video models are configured in Toonflow settings, independent of `config.toml`.
+- **Classic Studio**: AI or pasted scripts, Pexels / Pixabay / local clips, batch output, subtitle font / position / stroke.
+- **Unified gateway**: `start.sh` boots API, WebUI, and Toonflow together.
+- **LLMs**: OpenAI, Moonshot, Azure, Qwen, DeepSeek, Grok (xAI), Gemini, Ollama, g4f, one-api, ERNIE, Pollinations.
+- **Voice / captions**: Azure TTS v1/v2, SiliconFlow; `edge` or `whisper` subtitles.
 
-</div>
+Guides:
+- [Novel-to-video](docs/novel-to-video-guide.md)
+- [Toonflow embed](docs/toonflow-upstream.md)
 
-## Features 🎯
+## Requirements
 
-- [x] **Official Toonflow-app embed** (`vendor/toonflow-app`): AI short-drama workshop, novel → script → assets → storyboard → video; upstream features kept, Atelier skin applied, entry `/toonflow/`, see [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
-- [x] **Unified gateway**: single public port (default `9088`) serving the portal, WebUI (`/webui/`), Toonflow (`/toonflow/`), Studio (`/studio/`) and API docs (`/docs`)
-- [x] **Classic Studio**: topic / script → materials → subtitles → background music → HD short video
-- [x] Complete **MVC architecture**, **clearly structured** code, easy to maintain, supports both `API`
-  and `Web interface`
-- [x] Supports **AI-generated** video copy, as well as **customized copy**
-- [x] Supports various **high-definition video** sizes
-    - [x] Portrait 9:16, `1080x1920`
-    - [x] Landscape 16:9, `1920x1080`
-- [x] Supports **batch video generation**, allowing the creation of multiple videos at once, then selecting the most
-  satisfactory one
-- [x] Supports setting the **duration of video clips**, facilitating adjustments to material switching frequency
-- [x] Supports video copy in both **Chinese** and **English**
-- [x] Supports **multiple voice** synthesis, with **real-time preview** of effects
-- [x] Supports **subtitle generation**, with adjustable `font`, `position`, `color`, `size`, and also
-  supports `subtitle outlining`
-- [x] Supports **background music**, either random or specified music files, with adjustable `background music volume`
-- [x] Video material sources are **high-definition** and **royalty-free**, and you can also use your own **local materials**
-- [x] Supports integration with various models such as **OpenAI**, **Moonshot**, **Azure**, **gpt4free**, **one-api**, **Qwen**, **Google Gemini**, **Ollama**, **DeepSeek**, **Grok (xAI)**, **ERNIE**, **Pollinations** and more
+- Python 3.11, 4 cores / 4GB RAM recommended
+- macOS 11+ / Windows 10+ / Linux
+- **Node.js 20 LTS** for Toonflow (`scripts/toonflow-app.sh install`)
+- ImageMagick and ffmpeg (ffmpeg is usually auto-downloaded)
 
-### Future Plans 📅
-
-- [ ] GPT-SoVITS dubbing support
-- [ ] Optimize voice synthesis using large models for more natural and emotionally rich voice output
-- [ ] Add video transition effects for a smoother viewing experience
-- [ ] Add more video material sources, improve the matching between video materials and script
-- [ ] Add video length options: short, medium, long
-- [ ] Support more voice synthesis providers, such as OpenAI TTS
-- [ ] Automate upload to YouTube platform
-
-## System Requirements 📦
-
-- Recommended minimum 4 CPU cores or more, 4G of memory or more, GPU is not required
-- Windows 10 or MacOS 11.0, and their later versions
-
-## Installation & Deployment 📥
-
-### Prerequisites
-
-#### ① Clone the Project
-
-```shell
-git clone https://github.com/ddsyw/MoneyPrinterTurbo.git
-```
-
-#### ② Modify the Configuration File
-
-- Copy the `config.example.toml` file and rename it to `config.toml`
-- Follow the instructions in the `config.toml` file to configure `pexels_api_keys` and `llm_provider`, and according to
-  the llm_provider's service provider, set up the corresponding API Key
-
-### Docker Deployment 🐳
-
-#### ① Launch the Docker Container
-
-If you haven't installed Docker, please install it first https://www.docker.com/products/docker-desktop/
-If you are using a Windows system, please refer to Microsoft's documentation:
-
-1. https://learn.microsoft.com/en-us/windows/wsl/install
-2. https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers
-
-```shell
-cd MoneyPrinterTurbo
-docker-compose up
-```
-
-> Note：The latest version of docker will automatically install docker compose in the form of a plug-in, and the start command is adjusted to `docker compose up `
-
-#### ② Access the Web Interface
-
-Open your browser and visit http://127.0.0.1:9088/webui/ (or the portal at http://127.0.0.1:9088/)
-
-#### ③ Access the API Interface
-
-Open your browser and visit http://127.0.0.1:9088/docs Or http://127.0.0.1:9088/redoc
-
-### Manual Deployment 📦
-
-#### ① Create a Python Virtual Environment
-
-It is recommended to create a Python virtual environment using [conda](https://conda.io/projects/conda/en/latest/user-guide/install/index.html)
+## Quick start
 
 ```shell
 git clone https://github.com/ddsyw/MoneyPrinterTurbo.git
 cd MoneyPrinterTurbo
+cp config.example.toml config.toml   # fill LLM + stock footage API keys
+pip install -r requirements.txt
+bash start.sh                        # Windows: start.bat
+```
+
+Stop with `bash stop.sh`. First Toonflow login: `admin` / `admin123`.
+
+See `config.example.toml`. Stock footage needs a [Pexels](https://www.pexels.com/api/) or [Pixabay](https://pixabay.com/api/docs/) key.
+
+### Docker
+
+```shell
+docker compose up
+```
+
+Open http://127.0.0.1:9088/ . The image may not include Node, so Toonflow is more reliable via local `start.sh`.
+
+### API or WebUI only
+
+```shell
+python main.py          # gateway + API on 9088
+sh webui.sh             # standalone Streamlit
+```
+
+## Manual setup
+
+```shell
 conda create -n MoneyPrinterTurbo python=3.11
 conda activate MoneyPrinterTurbo
 pip install -r requirements.txt
 ```
 
-#### ② Install ImageMagick
+ImageMagick:
 
-###### Windows:
+- macOS: `brew install imagemagick`
+- Ubuntu: `sudo apt-get install imagemagick`
+- Windows: install the [static build](https://imagemagick.org/script/download.php) and set `imagemagick_path` in `config.toml`
 
-- Download https://imagemagick.org/script/download.php Choose the Windows version, make sure to select the **static library** version, such as ImageMagick-7.1.1-32-Q16-x64-**static**.exe
-- Install the downloaded ImageMagick, **do not change the installation path**
-- Modify the `config.toml` configuration file, set `imagemagick_path` to your actual installation path
+## Voice and subtitles
 
-###### MacOS:
+Voice list: [docs/voice-list.txt](docs/voice-list.txt)
 
-```shell
-brew install imagemagick
-````
+`subtitle_provider` in `config.toml`:
 
-###### Ubuntu
+- `edge` — fast, default
+- `whisper` — slower, more reliable; download [faster-whisper-large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) (~3GB) into `models/whisper-large-v3/`
+- empty — no burned-in captions
 
-```shell
-sudo apt-get install imagemagick
-```
+BGM: `resource/songs/`. Fonts: `resource/fonts/`.
 
-###### CentOS
+## FAQ
 
-```shell
-sudo yum install ImageMagick
-```
-
-#### ③ Launch the Web Interface 🌐
-
-Note that you need to execute the following commands in the `root directory` of the MoneyPrinterTurbo project
-
-###### Windows
-
-```bat
-webui.bat
-```
-
-###### MacOS or Linux
-
-```shell
-sh webui.sh
-```
-
-After launching, the browser will open automatically
-
-#### ④ Launch All Services at Once (Recommended) 🚀
-
-`start.sh` / `start.bat` starts the API gateway (default port `9088`), the Streamlit WebUI and the official Toonflow-app together behind a single unified port:
-
-```shell
-bash start.sh    # stop: bash stop.sh
-```
-
-| Entry | URL |
-|---|---|
-| Portal | http://127.0.0.1:9088/ |
-| Streamlit WebUI | http://127.0.0.1:9088/webui/ |
-| Toonflow Studio | http://127.0.0.1:9088/toonflow/ |
-| Classic Studio | http://127.0.0.1:9088/studio/ |
-| API Docs | http://127.0.0.1:9088/docs |
-
-> Toonflow-app requires Node.js on first start, see [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
-
-#### ⑤ Launch the API Service Only
-
-```shell
-python main.py
-```
-
-After launching, you can view the `API documentation` at http://127.0.0.1:9088/docs and directly test the interface
-online for a quick experience.
-
-## Voice Synthesis 🗣
-
-A list of all supported voices can be viewed here: [Voice List](./docs/voice-list.txt)
-
-2024-04-16 v1.1.2 Added 9 new Azure voice synthesis voices that require API KEY configuration. These voices sound more realistic.
-
-## Subtitle Generation 📜
-
-Currently, there are 2 ways to generate subtitles:
-
-- **edge**: Faster generation speed, better performance, no specific requirements for computer configuration, but the
-  quality may be unstable
-- **whisper**: Slower generation speed, poorer performance, specific requirements for computer configuration, but more
-  reliable quality
-
-You can switch between them by modifying the `subtitle_provider` in the `config.toml` configuration file
-
-It is recommended to use `edge` mode, and switch to `whisper` mode if the quality of the subtitles generated is not
-satisfactory.
-
-> Note:
->
-> 1. In whisper mode, you need to download a model file from HuggingFace, about 3GB in size, please ensure good internet connectivity
-> 2. If left blank, it means no subtitles will be generated.
-
-> Since HuggingFace is not accessible in China, you can manually download the `whisper-large-v3` model file from the
-> official model page: https://huggingface.co/Systran/faster-whisper-large-v3
-
-After downloading the model, extract it and place the entire directory in `.\MoneyPrinterTurbo\models`,
-The final file path should look like this: `.\MoneyPrinterTurbo\models\whisper-large-v3`
-
-```
-MoneyPrinterTurbo
-  ├─models
-  │   └─whisper-large-v3
-  │          config.json
-  │          model.bin
-  │          preprocessor_config.json
-  │          tokenizer.json
-  │          vocabulary.json
-```
-
-## Background Music 🎵
-
-Background music for videos is located in the project's `resource/songs` directory.
-> The current project includes some default music from YouTube videos. If there are copyright issues, please delete
-> them.
-
-## Subtitle Fonts 🅰
-
-Fonts for rendering video subtitles are located in the project's `resource/fonts` directory, and you can also add your
-own fonts.
-
-## Common Questions 🤔
-
-### ❓RuntimeError: No ffmpeg exe could be found
-
-Normally, ffmpeg will be automatically downloaded and detected.
-However, if your environment has issues preventing automatic downloads, you may encounter the following error:
-
-```
-RuntimeError: No ffmpeg exe could be found.
-Install ffmpeg on your system, or set the IMAGEIO_FFMPEG_EXE environment variable.
-```
-
-In this case, you can download ffmpeg from https://www.gyan.dev/ffmpeg/builds/, unzip it, and set `ffmpeg_path` to your
-actual installation path.
+**No ffmpeg exe could be found** — download from https://www.gyan.dev/ffmpeg/builds/ and set:
 
 ```toml
 [app]
-# Please set according to your actual path, note that Windows path separators are \\
 ffmpeg_path = "C:\\Users\\yourname\\Downloads\\ffmpeg.exe"
 ```
 
-### ❓ImageMagick is not installed on your computer
+**ImageMagick policy blocks @ temp files** — in `/etc/ImageMagick-X/policy.xml`, change `pattern="@"` from `rights="none"` to `rights="read|write"`.
 
-1. Follow the `example configuration` provided `download address` to
-   install https://imagemagick.org/archive/binaries/ImageMagick-7.1.1-30-Q16-x64-static.exe, using the static library
-2. Do not install in a path with Chinese characters to avoid unpredictable issues
+**Too many open files** — `ulimit -n 10240`
 
-For Linux systems, you can manually install it, refer to https://cn.linux-console.net/?p=16978
-
-### ❓ImageMagick's security policy prevents operations related to temporary file @/tmp/tmpur5hyyto.txt
-
-You can find these policies in ImageMagick's configuration file policy.xml.
-This file is usually located in /etc/ImageMagick-`X`/ or a similar location in the ImageMagick installation directory.
-Modify the entry containing `pattern="@"`, change `rights="none"` to `rights="read|write"` to allow read and write operations on files.
-
-### ❓OSError: [Errno 24] Too many open files
-
-This issue is caused by the system's limit on the number of open files. You can solve it by modifying the system's file open limit.
-
-Check the current limit:
+**Blank Toonflow embed** —
 
 ```shell
-ulimit -n
+bash scripts/toonflow-app.sh status
+bash scripts/toonflow-app.sh start
 ```
 
-If it's too low, you can increase it, for example:
+On Windows, use Node 20 LTS; install VS Build Tools (Desktop C++) if native modules fail. See [docs/toonflow-upstream.md](docs/toonflow-upstream.md).
 
-```shell
-ulimit -n 10240
-```
+## Feedback
 
-### ❓Whisper model download failed, with the following error
+[Issues](https://github.com/ddsyw/MoneyPrinterTurbo/issues) · [Pull requests](https://github.com/ddsyw/MoneyPrinterTurbo/pulls)
 
-LocalEntryNotfoundEror: Cannot find an appropriate cached snapshotfolderfor the specified revision on the local disk and
-outgoing trafic has been disabled.
-To enablerepo look-ups and downloads online, pass 'local files only=False' as input.
+## License
 
-or
-
-An error occured while synchronizing the model Systran/faster-whisper-large-v3 from the Hugging Face Hub:
-An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the
-specified revision on the local disk. Please check your internet connection and try again.
-Trying to load the model directly from the local cache, if it exists.
-
-Solution: [Click to see how to manually download the model](#subtitle-generation-)
-
-## Feedback & Suggestions 📢
-
-- You can submit an [issue](https://github.com/ddsyw/MoneyPrinterTurbo/issues) or
-  a [pull request](https://github.com/ddsyw/MoneyPrinterTurbo/pulls).
-
-## License 📝
-
-Click to view the [`LICENSE`](LICENSE) file
-
+[MIT](LICENSE)
