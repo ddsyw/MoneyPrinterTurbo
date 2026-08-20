@@ -50,6 +50,9 @@ Picwish focuses on the **image processing field**, providing a rich set of **ima
 
 ## Features 🎯
 
+- [x] **Official Toonflow-app embed** (`vendor/toonflow-app`): AI short-drama workshop, novel → script → assets → storyboard → video; upstream features kept, Atelier skin applied, entry `/toonflow/`, see [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
+- [x] **Unified gateway**: single public port (default `9088`) serving the portal, WebUI (`/webui/`), Toonflow (`/toonflow/`), Studio (`/studio/`) and API docs (`/docs`)
+- [x] **Classic Studio**: topic / script → materials → subtitles → background music → HD short video
 - [x] Complete **MVC architecture**, **clearly structured** code, easy to maintain, supports both `API`
   and `Web interface`
 - [x] Supports **AI-generated** video copy, as well as **customized copy**
@@ -65,7 +68,7 @@ Picwish focuses on the **image processing field**, providing a rich set of **ima
   supports `subtitle outlining`
 - [x] Supports **background music**, either random or specified music files, with adjustable `background music volume`
 - [x] Video material sources are **high-definition** and **royalty-free**, and you can also use your own **local materials**
-- [x] Supports integration with various models such as **OpenAI**, **Moonshot**, **Azure**, **gpt4free**, **one-api**, **Qwen**, **Google Gemini**, **Ollama**, **DeepSeek**, **ERNIE**, **Pollinations** and more
+- [x] Supports integration with various models such as **OpenAI**, **Moonshot**, **Azure**, **gpt4free**, **one-api**, **Qwen**, **Google Gemini**, **Ollama**, **DeepSeek**, **Grok (xAI)**, **ERNIE**, **Pollinations** and more
 
 ### Future Plans 📅
 
@@ -173,11 +176,11 @@ docker-compose up
 
 #### ② Access the Web Interface
 
-Open your browser and visit http://0.0.0.0:8501
+Open your browser and visit http://127.0.0.1:9088/webui/ (or the portal at http://127.0.0.1:9088/)
 
 #### ③ Access the API Interface
 
-Open your browser and visit http://0.0.0.0:8080/docs Or http://0.0.0.0:8080/redoc
+Open your browser and visit http://127.0.0.1:9088/docs Or http://127.0.0.1:9088/redoc
 
 ### Manual Deployment 📦
 
@@ -237,13 +240,31 @@ sh webui.sh
 
 After launching, the browser will open automatically
 
-#### ④ Launch the API Service 🚀
+#### ④ Launch All Services at Once (Recommended) 🚀
+
+`start.sh` / `start.bat` starts the API gateway (default port `9088`), the Streamlit WebUI and the official Toonflow-app together behind a single unified port:
+
+```shell
+bash start.sh    # stop: bash stop.sh
+```
+
+| Entry | URL |
+|---|---|
+| Portal | http://127.0.0.1:9088/ |
+| Streamlit WebUI | http://127.0.0.1:9088/webui/ |
+| Toonflow Studio | http://127.0.0.1:9088/toonflow/ |
+| Classic Studio | http://127.0.0.1:9088/studio/ |
+| API Docs | http://127.0.0.1:9088/docs |
+
+> Toonflow-app requires Node.js on first start, see [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
+
+#### ⑤ Launch the API Service Only
 
 ```shell
 python main.py
 ```
 
-After launching, you can view the `API documentation` at http://127.0.0.1:8080/docs and directly test the interface
+After launching, you can view the `API documentation` at http://127.0.0.1:9088/docs and directly test the interface
 online for a quick experience.
 
 ## Voice Synthesis 🗣

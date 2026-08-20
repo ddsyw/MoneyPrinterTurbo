@@ -46,8 +46,9 @@
 
 ## 功能特性 🎯
 
-- [x] **官方 Toonflow-app 完整嵌入**（`vendor/toonflow-app`）：功能保持上游，UI 套 Atelier 皮肤，入口 `/toonflow/`，详见 [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
-
+- [x] **官方 Toonflow-app 完整嵌入**（`vendor/toonflow-app`）：AI 短剧工坊，小说 → 剧本 → 资产 → 分镜 → 成片，功能保持上游，UI 套 Atelier 皮肤，入口 `/toonflow/`，详见 [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
+- [x] **统一网关**：单一对外端口（默认 `9088`），门户、WebUI（`/webui/`）、Toonflow（`/toonflow/`）、Studio（`/studio/`）、API 文档（`/docs`）同端口访问
+- [x] **Studio 经典短视频**：主题 / 文案 → 素材 → 字幕 → 背景音乐 → 高清成片
 
 - [x] 完整的 **MVC架构**，代码 **结构清晰**，易于维护，支持 `API` 和 `Web界面`
 - [x] 支持视频文案 **AI自动生成**，也可以**自定义文案**
@@ -61,8 +62,12 @@
 - [x] 支持 **字幕生成**，可以调整 `字体`、`位置`、`颜色`、`大小`，同时支持`字幕描边`设置
 - [x] 支持 **背景音乐**，随机或者指定音乐文件，可设置`背景音乐音量`
 - [x] 视频素材来源 **高清**，而且 **无版权**，也可以使用自己的 **本地素材**
-- [x] 支持 **OpenAI**、**Moonshot**、**Azure**、**gpt4free**、**one-api**、**通义千问**、**Google Gemini**、**Ollama**、**DeepSeek**、 **文心一言**, **Pollinations** 等多种模型接入
+- [x] 支持 **OpenAI**、**Moonshot**、**Azure**、**gpt4free**、**one-api**、**通义千问**、**Google Gemini**、**Ollama**、**DeepSeek**、**Grok (xAI)**、 **文心一言**, **Pollinations** 等多种模型接入
     - 中国用户建议使用 **DeepSeek** 或 **Moonshot** 作为大模型提供商（国内可直接访问，不需要VPN。注册就送额度，基本够用）
+
+更多使用指南：
+- 小说 → 视频操作指南：[docs/novel-to-video-guide.md](docs/novel-to-video-guide.md)
+- Toonflow 接入与升级：[docs/toonflow-upstream.md](docs/toonflow-upstream.md)
 
 
 ### 后期计划 📅
@@ -177,11 +182,11 @@ docker-compose up
 
 #### ② 访问Web界面
 
-打开浏览器，访问 http://0.0.0.0:8501
+打开浏览器，访问 http://127.0.0.1:9088/webui/ （或门户首页 http://127.0.0.1:9088/）
 
 #### ③ 访问API文档
 
-打开浏览器，访问 http://0.0.0.0:8080/docs 或者 http://0.0.0.0:8080/redoc
+打开浏览器，访问 http://127.0.0.1:9088/docs 或者 http://127.0.0.1:9088/redoc
 
 ### 手动部署 📦
 
@@ -241,13 +246,33 @@ sh webui.sh
 
 启动后，会自动打开浏览器（如果打开是空白，建议换成 **Chrome** 或者 **Edge** 打开）
 
-#### ④ 启动API服务 🚀
+#### ④ 一键启动全部服务（推荐）🚀
+
+`start.sh` / `start.bat` 会同时启动 API 网关（默认 `9088`）、Streamlit WebUI 与官方 Toonflow-app，并提供统一入口：
+
+```shell
+bash start.sh    # 停止: bash stop.sh
+```
+
+启动后可访问：
+
+| 入口 | 地址 |
+|---|---|
+| 门户首页 | http://127.0.0.1:9088/ |
+| Streamlit WebUI | http://127.0.0.1:9088/webui/ |
+| Toonflow 短剧工坊 | http://127.0.0.1:9088/toonflow/ |
+| Studio 经典短视频 | http://127.0.0.1:9088/studio/ |
+| API 文档 | http://127.0.0.1:9088/docs |
+
+> Toonflow-app 首次启动需要 Node.js 环境，详见 [docs/toonflow-upstream.md](docs/toonflow-upstream.md)
+
+#### ⑤ 仅启动API服务
 
 ```shell
 python main.py
 ```
 
-启动后，可以查看 `API文档` http://127.0.0.1:8080/docs 或者 http://127.0.0.1:8080/redoc 直接在线调试接口，快速体验。
+启动后，可以查看 `API文档` http://127.0.0.1:9088/docs 或者 http://127.0.0.1:9088/redoc 直接在线调试接口，快速体验。
 
 ## 语音合成 🗣
 

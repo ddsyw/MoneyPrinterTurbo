@@ -100,7 +100,7 @@ start() {
       if [[ -n "${lp}" ]]; then echo "$lp" >"$PID_FILE"; fi
       echo " ok"
       echo "URL: http://127.0.0.1:${PORT}/"
-      echo "Embed: http://127.0.0.1:8080/toonflow/"
+      echo "Embed: http://127.0.0.1:9088/toonflow/"
       echo "Log: $LOG"
       return 0
     fi

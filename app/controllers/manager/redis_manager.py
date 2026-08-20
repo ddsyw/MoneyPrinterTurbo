@@ -9,7 +9,6 @@ from app.services import task as tm
 
 FUNC_MAP = {
     "start": tm.start,
-    # 'start_test': tm.start_test
 }
 
 

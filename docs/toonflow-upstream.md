@@ -27,8 +27,8 @@ bash scripts/toonflow-app.sh status
 bash scripts/toonflow-app.sh stop
 ```
 
-- 嵌入页：http://127.0.0.1:8080/toonflow/
-- 直连上游：http://127.0.0.1:10588/
+- 嵌入页：http://127.0.0.1:9088/toonflow/
+- 直连上游：http://127.0.0.1:11588/
 
 ## 默认账号
 
@@ -74,15 +74,15 @@ Toonflow 服务端实际使用 **better-sqlite3**。安装脚本会临时去掉 
 2. 到 **模型映射 / Agent 部署** 将文本、出图、视频模型选到 Grok
 3. 可用供应商内「模型测试」验证连通
 
-> 与 MoneyPrinterTurbo `config.toml` 的 `grok_api_key` / `image_provider=grok` 相互独立；Toonflow 内需单独配置。
+> 与 MoneyPrinterTurbo `config.toml` 的 `grok_api_key`（文本 LLM）相互独立；Toonflow 内的出图/视频模型需单独配置。
 
 ## 端口
 
 | 服务 | 默认端口 | 环境变量 |
 |---|---|---|
-| MoneyPrinterTurbo API | 8080 | `API_PORT` |
-| Toonflow-app | 10588 | `TOONFLOW_APP_PORT` |
-| Streamlit | 8501 | `UI_PORT` |
+| MoneyPrinterTurbo 统一网关（API + 门户 + 反代） | 9088 | `listen_port` |
+| Toonflow-app | 11588 | `toonflow_internal_port` |
+| Streamlit（内部） | 18501 | `ui_internal_port` |
 
 ## 日志
 

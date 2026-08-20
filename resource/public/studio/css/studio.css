@@ -300,31 +300,6 @@ input:focus, select:focus, textarea:focus {
 .log .err { color: var(--danger); }
 .log .info { color: var(--cyan); }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: .65rem;
-  margin-top: .8rem;
-}
-.gallery figure {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #000;
-}
-.gallery img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.gallery figcaption {
-  padding: .35rem .45rem;
-  font-size: .72rem;
-  color: var(--ink-faint);
-  text-align: center;
-}
-
 .media-box {
   margin-top: .8rem;
   border: 1px solid var(--line);
@@ -362,36 +337,6 @@ input:focus, select:focus, textarea:focus {
   text-transform: uppercase;
 }
 .badge svg { width: 12px; height: 12px; color: var(--gold); }
-
-.provider-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: .55rem;
-  margin-bottom: 1rem;
-}
-.provider-card {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: .75rem .8rem;
-  text-align: left;
-  background: rgba(0,0,0,.18);
-  transition: .2s ease;
-}
-.provider-card strong {
-  display: block;
-  font-size: .9rem;
-  margin-bottom: .2rem;
-}
-.provider-card small {
-  color: var(--ink-faint);
-  font-size: .72rem;
-  line-height: 1.35;
-}
-.provider-card.is-active {
-  border-color: rgba(228,195,138,.55);
-  box-shadow: 0 0 0 1px rgba(228,195,138,.25) inset;
-  background: linear-gradient(160deg, rgba(228,195,138,.12), rgba(139,124,255,.08));
-}
 
 .status-bar {
   display: flex;

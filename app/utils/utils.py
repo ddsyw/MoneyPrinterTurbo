@@ -2,7 +2,6 @@ import json
 import locale
 import os
 from pathlib import Path
-import threading
 from typing import Any
 from uuid import uuid4
 
@@ -119,18 +118,6 @@ def public_dir(sub_dir: str = ""):
     if not os.path.exists(d):
         os.makedirs(d)
     return d
-
-
-def run_in_background(func, *args, **kwargs):
-    def run():
-        try:
-            func(*args, **kwargs)
-        except Exception as e:
-            logger.error(f"run_in_background error: {e}")
-
-    thread = threading.Thread(target=run)
-    thread.start()
-    return thread
 
 
 def time_convert_seconds_to_hmsm(seconds) -> str:

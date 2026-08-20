@@ -2,23 +2,13 @@ x-common-volumes: &common-volumes
   - ./:/MoneyPrinterTurbo
 
 services:
-  webui:
+  moneyprinterturbo:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: "moneyprinterturbo-webui"
-    ports:
-      - "8501:8501"
-    command: [ "streamlit", "run", "./webui/Main.py","--browser.serverAddress=127.0.0.1","--server.enableCORS=True","--browser.gatherUsageStats=False" ]
-    volumes: *common-volumes
-    restart: always
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: "moneyprinterturbo-api"
+    container_name: "moneyprinterturbo"
     ports:
       - "9088:9088"
-    command: [ "python3", "main.py" ]
+    command: [ "bash", "-c", "bash start.sh && exec tail -f /tmp/mpt-api.log -f /tmp/mpt-webui.log" ]
     volumes: *common-volumes
     restart: always

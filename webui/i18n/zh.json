@@ -100,14 +100,6 @@
     "Hide Log": "隐藏日志",
     "Hide Basic Settings": "隐藏基础设置\n\n隐藏后，基础设置面板将不会显示在页面中。\n\n如需要再次显示，请在 `config.toml` 中设置 `hide_config = false`",
     "LLM Settings": "**大模型设置**",
-    "Video Source Settings": "**视频源设置**",
-    "Image Generation Settings": "**图片生成设置** (默认 Grok / xAI)",
-    "Image Provider": "图片生成提供商",
-    "Grok / xAI API Key": "Grok / xAI API Key ([申请](https://console.x.ai/))",
-    "Grok / xAI Base Url": "Grok / xAI Base Url (默认 https://api.x.ai/v1)",
-    "Image API Key": "图片 API Key",
-    "Image Base Url": "图片 Base Url",
-    "Image Model Name": "图片模型名称",
-    "Use Reference Images": "使用参考图保持角色一致性"
+    "Video Source Settings": "**视频源设置**"
   }
 }

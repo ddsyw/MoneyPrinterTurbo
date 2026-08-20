@@ -106,19 +106,11 @@ qwen_model_name = "qwen-max"
 
 ########## Grok / xAI API Key
 # Visit https://console.x.ai/ to get your API key
-# OpenAI-compatible base URL for chat + images
+# OpenAI-compatible base URL for chat
 grok_api_key = ""
 grok_base_url = "https://api.x.ai/v1"
 # Official SDK examples: grok-4.6 / grok-4.5 / grok-4.20 / grok-4.20-non-reasoning / grok-4.1
 grok_model_name = "grok-4.6"
-
-# Image generation (default provider is grok / xAI)
-# Supported: grok | openai | openai_compatible | azure | siliconflow | dashscope
-image_provider = "grok"
-# image_model = "grok-imagine-image"
-# image_api_key = ""
-# image_base_url = ""
-# image_use_references = true
 
 ########## DeepSeek API Key
 # Visit https://platform.deepseek.com/api_keys to get your API key

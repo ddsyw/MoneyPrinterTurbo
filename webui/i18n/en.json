@@ -100,14 +100,6 @@
     "Hide Log": "Hide Log",
     "Hide Basic Settings": "Hide Basic Settings\n\nHidden, the basic settings panel will not be displayed on the page.\n\nIf you need to display it again, please set `hide_config = false` in `config.toml`",
     "LLM Settings": "**LLM Settings**",
-    "Video Source Settings": "**Video Source Settings**",
-    "Image Generation Settings": "**Image Generation Settings** (default: Grok / xAI)",
-    "Image Provider": "Image Provider",
-    "Grok / xAI API Key": "Grok / xAI API Key ([Get key](https://console.x.ai/))",
-    "Grok / xAI Base Url": "Grok / xAI Base Url (default https://api.x.ai/v1)",
-    "Image API Key": "Image API Key",
-    "Image Base Url": "Image Base Url",
-    "Image Model Name": "Image Model Name",
-    "Use Reference Images": "Use reference images for character consistency"
+    "Video Source Settings": "**Video Source Settings**"
   }
 }

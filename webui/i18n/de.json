@@ -100,14 +100,6 @@
     "Hide Log": "Protokoll ausblenden",
     "Hide Basic Settings": "Basis-Einstellungen ausblenden\n\nWenn diese Option deaktiviert ist, wird die Basis-Einstellungen-Leiste nicht auf der Seite angezeigt.\n\nWenn Sie sie erneut anzeigen möchten, setzen Sie `hide_config = false` in `config.toml`",
     "LLM Settings": "**LLM-Einstellungen**",
-    "Video Source Settings": "**Videoquellen-Einstellungen**",
-    "Image Generation Settings": "**Bildgenerierungseinstellungen** (Standard: Grok / xAI)",
-    "Image Provider": "Bildanbieter",
-    "Grok / xAI API Key": "Grok / xAI API-Schlüssel ([Schlüssel holen](https://console.x.ai/))",
-    "Grok / xAI Base Url": "Grok / xAI Base Url (Standard https://api.x.ai/v1)",
-    "Image API Key": "Bild-API-Schlüssel",
-    "Image Base Url": "Bild Base Url",
-    "Image Model Name": "Bildmodellname",
-    "Use Reference Images": "Referenzbilder für Charakterkonsistenz verwenden"
+    "Video Source Settings": "**Videoquellen-Einstellungen**"
   }
 }

@@ -1,4 +1,4 @@
-/* Studio REST client — classic MPT + story pipeline + image settings */
+/* Studio REST client — classic MPT short video */
 const StudioAPI = (() => {
   const V1 = "/api/v1";
 
@@ -32,7 +32,6 @@ const StudioAPI = (() => {
   }
 
   return {
-    // classic short video
     createVideo: (body) =>
       request("/videos", { method: "POST", body: JSON.stringify(body) }),
     getTask: (taskId) => request(`/tasks/${taskId}`),
@@ -40,31 +39,5 @@ const StudioAPI = (() => {
       request("/scripts", { method: "POST", body: JSON.stringify(body) }),
     generateTerms: (body) =>
       request("/terms", { method: "POST", body: JSON.stringify(body) }),
-
-    // story pipeline
-    storyToImages: (body) =>
-      request("/pipeline/story-to-images", {
-        method: "POST",
-        body: JSON.stringify(body),
-      }),
-    imagesToVideo: (body) =>
-      request("/pipeline/images-to-video", {
-        method: "POST",
-        body: JSON.stringify(body),
-      }),
-    storyToVideo: (body) =>
-      request("/pipeline/story-to-video", {
-        method: "POST",
-        body: JSON.stringify(body),
-      }),
-
-    // image settings
-    getImageSettings: () => request("/images/settings"),
-    updateImageSettings: (body) =>
-      request("/images/settings", {
-        method: "PUT",
-        body: JSON.stringify(body),
-      }),
-    listImageProviders: () => request("/images/providers"),
   };
 })();

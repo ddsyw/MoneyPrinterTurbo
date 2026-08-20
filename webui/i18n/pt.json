@@ -100,14 +100,6 @@
     "Hide Log": "Ocultar Log",
     "Hide Basic Settings": "Ocultar Configurações Básicas\n\nOculto, o painel de configurações básicas não será exibido na página.\n\nSe precisar exibi-lo novamente, defina `hide_config = false` em `config.toml`",
     "LLM Settings": "**Configurações do LLM**",
-    "Video Source Settings": "**Configurações da Fonte do Vídeo**",
-    "Image Generation Settings": "**Configurações de Geração de Imagem** (padrão: Grok / xAI)",
-    "Image Provider": "Provedor de Imagem",
-    "Grok / xAI API Key": "Chave API Grok / xAI ([Obter](https://console.x.ai/))",
-    "Grok / xAI Base Url": "Base Url Grok / xAI (padrão https://api.x.ai/v1)",
-    "Image API Key": "Chave API de Imagem",
-    "Image Base Url": "Base Url de Imagem",
-    "Image Model Name": "Nome do Modelo de Imagem",
-    "Use Reference Images": "Usar imagens de referência para consistência"
+    "Video Source Settings": "**Configurações da Fonte do Vídeo**"
   }
 }

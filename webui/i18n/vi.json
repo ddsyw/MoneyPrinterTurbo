@@ -100,14 +100,6 @@
     "Hide Log": "Ẩn Nhật Ký",
     "Hide Basic Settings": "Ẩn Cài Đặt Cơ Bản\n\nẨn, thanh cài đặt cơ bản sẽ không hiển thị trên trang web.\n\nNếu bạn muốn hiển thị lại, vui lòng đặt `hide_config = false` trong `config.toml`",
     "LLM Settings": "**Cài Đặt LLM**",
-    "Video Source Settings": "**Cài Đặt Nguồn Video**",
-    "Image Generation Settings": "**Cài Đặt Tạo Ảnh** (mặc định: Grok / xAI)",
-    "Image Provider": "Nhà Cung Cấp Ảnh",
-    "Grok / xAI API Key": "Khóa API Grok / xAI ([Lấy khóa](https://console.x.ai/))",
-    "Grok / xAI Base Url": "Base Url Grok / xAI (mặc định https://api.x.ai/v1)",
-    "Image API Key": "Khóa API Ảnh",
-    "Image Base Url": "Base Url Ảnh",
-    "Image Model Name": "Tên Mô Hình Ảnh",
-    "Use Reference Images": "Dùng ảnh tham chiếu để giữ nhất quán nhân vật"
+    "Video Source Settings": "**Cài Đặt Nguồn Video**"
   }
 }
