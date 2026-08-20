@@ -67,7 +67,7 @@ toonflow_internal_port = int(_cfg.get("toonflow_internal_port", 11588))
 project_name = _cfg.get("project_name", "MoneyPrinterTurbo")
 project_description = _cfg.get(
     "project_description",
-    "<a href='https://github.com/harry0703/MoneyPrinterTurbo'>https://github.com/harry0703/MoneyPrinterTurbo</a>",
+    "<a href='https://github.com/ddsyw/MoneyPrinterTurbo'>https://github.com/ddsyw/MoneyPrinterTurbo</a>",
 )
 project_version = _cfg.get("project_version", "1.2.6")
 reload_debug = False
